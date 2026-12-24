@@ -34,4 +34,10 @@ public class PatientsService {
     public void deletePatient(Integer id){
         patientsRepository.deleteById(id);
     }
+
+    public Optional<Patients> getPatientByUtilisateurId(Integer utilisateurId) {
+        return patientsRepository.findByUtilisateurId(utilisateurId);
+    }
+
+    
 }

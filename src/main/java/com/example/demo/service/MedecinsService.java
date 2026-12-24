@@ -36,4 +36,8 @@ public class MedecinsService {
     public void deleteMedecin(Integer id){
         medecinsRepository.deleteById(id);
     }
+
+    public Optional<Medecins> findByUtilisateurId(Integer UtilisateurId){
+        return medecinsRepository.findByUtilisateurId(UtilisateurId);
+    }
 }

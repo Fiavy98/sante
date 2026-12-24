@@ -17,7 +17,7 @@ public class DossiersMedicauxService {
     }
 
     // recuperer tous
-    public List<DossiersMedicaux> getAllMedecin() {
+    public List<DossiersMedicaux> getDossiersMedicaux() {
         return dossiersMedicauxRepository.findAll();
 
     }
@@ -35,5 +35,9 @@ public class DossiersMedicauxService {
     // supprimer 
     public void deleteMedecin(Integer id){
         dossiersMedicauxRepository.deleteById(id);
+    }
+
+    public DossiersMedicaux findByPatientId(Integer patientId){
+        return dossiersMedicauxRepository.findByPatientId(patientId);
     }
 }

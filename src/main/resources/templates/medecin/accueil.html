@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Bienvenue sur votre espace Medecin</h1>
+
+    <p>Dr <span th:text="${medecin.nom}"></span></p>
+
+       <table border="1">
+
+        <thead>
+            <tr>
+                <!-- <th>ID</th> -->
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Date de naissance</th>
+                <th>Sexe</th>
+                <th>Téléphone</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="patient : ${listePatient}">
+
+                <!-- <td th:text="${patient.id}"></td> -->
+
+                <td th:text="${patient.nom}"></td>
+
+                <td th:text="${patient.prenom}"></td>
+
+                <td th:text="${patient.dateNaissance}"></td>
+
+                <td th:text="${patient.sexe}"></td>
+
+                <td th:text="${patient.telephone}"></td>
+
+                <td>
+                    <a th:href="@{/medecin/patients/{id}(id=${patient.id})}">
+                        details
+                    </a>
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>
