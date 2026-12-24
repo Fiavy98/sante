@@ -3,15 +3,14 @@ package com.example.demo.entity;
 import jakarta.persistence.*;
 import java.util.List;
 
-
 @Entity
-@Table(name = "role")
+@Table(name="role")
 public class Role {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(nullable = false, length = 50)
     private String libelle;
 
     @OneToMany(mappedBy = "role")
@@ -21,28 +20,21 @@ public class Role {
     
     }
 
-    public Integer getId() {
-        return id;
+    public Integer getId(){
+        return this.id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Integer id){
         this.id = id;
     }
 
-    public String getLibelle() {
-        return libelle;
+    public String getLibelle(){
+        return this.libelle;
     }
 
-    public void setLibelle(String libelle) {
+    public void setLibelle(String libelle){
         this.libelle = libelle;
     }
 
-    public List<Utilisateur> getUtilisateurs() {
-        return utilisateurs;
-    }
-
-    public void setUtilisateurs(List<Utilisateur> utilisateurs) {
-        this.utilisateurs = utilisateurs;
-    }
 
 }

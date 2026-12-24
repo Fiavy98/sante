@@ -35,12 +35,10 @@ public class DossiersMedicaux {
     private LocalDateTime dateModification;
 
 
-    // Constructeur vide
     public DossiersMedicaux() {
     }
 
 
-    // Getter et Setter de id
     public Integer getId() {
         return id;
     }
