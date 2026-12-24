@@ -1,8 +1,8 @@
 package com.example.demo.repository;
 
-import com.example.demo.entity.Patients;
+import com.example.demo.entity.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface RoleRepository extends JpaRepository<Patients, Integer> {
+public interface RoleRepository extends JpaRepository<Role, Integer> {
     
 }
