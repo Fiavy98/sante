@@ -7,7 +7,9 @@
 <body>
 
     <h1>Bienvenue sur votre espace patient</h1>
-
+    <div th:if="${success}" class="alert alert-success">
+        <span th:text="${success}"></span>
+    </div>
     <h2>Mes informations personnelles</h2>
 
     <p>Nom :
@@ -34,5 +36,13 @@
         <span th:text="${patient.adresse}"></span>
     </p>
 
+    <form th:action="@{/patient/modifier}" method="get">
+        <button type="submit">Modifier</button>
+    </form>
+    <br>
+    <form th:action="@{/patient/supprimer/{id}(id=${patient.id})}" method="post">
+        <button type="submit">Supprimer</button>
+    </form>
+    
 </body>
 </html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil Patient</title>
+</head>
+<body>
+<a href="/patient/accueil">Retour</a>
+    <h1>Modifier vos information</h1>
+
+    <h2>Mes informations personnelles</h2>
+
+<form th:action="@{/patient/modifier/{id}(id=${patient.id})}" method="post">
+
+    <label>Nom :</label>
+    <input type="text" name="nom" th:value="${patient.nom}" required>
+
+    <br>
+
+    <label>Prénom :</label>
+    <input type="text" name="prenom" th:value="${patient.prenom}" required>
+
+    <br>
+
+    <label>Date de naissance :</label>
+    <input type="date" name="dateNaissance"
+           th:value="${patient.dateNaissance}">
+
+    <br>
+
+    <label>Sexe :</label>
+    <select name="sexe">
+        <option value="M" th:selected="${patient.sexe?.name() == 'M'}">Masculin</option>
+        <option value="F" th:selected="${patient.sexe?.name() == 'F'}">Féminin</option>
+        <option value="AUTRE" th:selected="${patient.sexe?.name() == 'AUTRE'}">Autre</option>
+    </select>
+
+    <br>
+
+    <label>Téléphone :</label>
+    <input type="text" name="telephone"
+           th:value="${patient.telephone}">
+
+    <br>
+
+    <label>Adresse :</label>
+    <input type="text" name="adresse"
+           th:value="${patient.adresse}">
+
+    <br>
+
+    <button type="submit">Valider</button>
+
+</form>
+
+</body>
+</html>
